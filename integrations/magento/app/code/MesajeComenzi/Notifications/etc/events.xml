@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- The order has no entity_id yet at place_after: only flag it, send after the DB commit. -->
+    <event name="sales_order_place_after">
+        <observer name="mesajecomenzi_order_placed" instance="MesajeComenzi\Notifications\Observer\MarkOrderPlaced"/>
+    </event>
+    <event name="sales_order_save_after">
+        <observer name="mesajecomenzi_order_completed" instance="MesajeComenzi\Notifications\Observer\DetectOrderCompleted"/>
+    </event>
+    <!-- HTTP calls run after commit so they never hold a DB transaction open. -->
+    <event name="sales_order_save_commit_after">
+        <observer name="mesajecomenzi_order_send" instance="MesajeComenzi\Notifications\Observer\SendOrderEvents"/>
+    </event>
+    <event name="sales_order_shipment_track_save_before">
+        <observer name="mesajecomenzi_track_new" instance="MesajeComenzi\Notifications\Observer\MarkTrackNew"/>
+    </event>
+    <event name="sales_order_shipment_track_save_commit_after">
+        <observer name="mesajecomenzi_track_saved" instance="MesajeComenzi\Notifications\Observer\SendTrackingUpdate"/>
+    </event>
+</config>

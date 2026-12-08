@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mesajecomenzi>
+            <general>
+                <enabled>0</enabled>
+                <store_id/>
+                <api_secret/>
+                <base_url>https://mesajecomenzi.ro</base_url>
+                <cod_confirmed_status>processing</cod_confirmed_status>
+                <cod_cancelled_status>canceled</cod_cancelled_status>
+            </general>
+        </mesajecomenzi>
+    </default>
+</config>

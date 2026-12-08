@@ -1,0 +1,16 @@
+{
+  "name": "mesajecomenzi",
+  "version": "1.0.1",
+  "description": "CLI pentru mesajeComenzi: notificări WhatsApp pentru comenzile magazinului online",
+  "type": "module",
+  "bin": { "mesajecomenzi": "bin/mesajecomenzi.mjs" },
+  "files": ["bin", "README.md"],
+  "engines": { "node": ">=18.17" },
+  "license": "MIT",
+  "homepage": "https://mesajecomenzi.ro/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/irstefan-ai/mesajecomenzi-sdk.git"
+  },
+  "keywords": ["whatsapp", "woocommerce", "shopify", "magento", "prestashop", "opencart", "notificari", "mcp", "cli"]
+}

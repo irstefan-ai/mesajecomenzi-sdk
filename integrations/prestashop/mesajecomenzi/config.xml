@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+    <name>mesajecomenzi</name>
+    <displayName><![CDATA[mesajeComenzi - Notificari WhatsApp]]></displayName>
+    <version><![CDATA[1.0.0]]></version>
+    <description><![CDATA[Trimite evenimentele comenzilor catre mesajeComenzi si aplica deciziile clientilor pentru comenzile ramburs.]]></description>
+    <author><![CDATA[mesajeComenzi.ro]]></author>
+    <tab><![CDATA[administration]]></tab>
+    <is_configurable>1</is_configurable>
+    <need_instance>0</need_instance>
+    <limited_countries></limited_countries>
+</module>

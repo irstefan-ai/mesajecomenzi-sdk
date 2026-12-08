@@ -1,0 +1,126 @@
+{{ header }}{{ column_left }}
+<div id="content">
+	<div class="page-header">
+		<div class="container-fluid">
+			<div class="float-end">
+				<button type="submit" form="form-module" data-bs-toggle="tooltip" title="{{ button_save|e }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+				<a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back|e }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a>
+			</div>
+			<h1>{{ heading_title|e }}</h1>
+			<ol class="breadcrumb">
+				{% for breadcrumb in breadcrumbs %}
+					<li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text|e }}</a></li>
+				{% endfor %}
+			</ol>
+		</div>
+	</div>
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit|e }}</div>
+			<div class="card-body">
+				<p>{{ text_intro|e }}</p>
+				<form id="form-module" action="{{ save }}" method="post" data-oc-toggle="ajax">
+					<div class="row mb-3">
+						<label for="input-status" class="col-sm-2 col-form-label">{{ entry_status|e }}</label>
+						<div class="col-sm-10">
+							<div class="form-check form-switch form-switch-lg">
+								<input type="hidden" name="module_mesajecomenzi_status" value="0"/>
+								<input type="checkbox" name="module_mesajecomenzi_status" value="1" id="input-status" class="form-check-input"{% if module_mesajecomenzi_status %} checked{% endif %}/>
+							</div>
+						</div>
+					</div>
+					<div class="row mb-3 required">
+						<label for="input-store-id" class="col-sm-2 col-form-label">{{ entry_store_id|e }}</label>
+						<div class="col-sm-10">
+							<input type="text" name="module_mesajecomenzi_store_id" value="{{ module_mesajecomenzi_store_id|e }}" id="input-store-id" class="form-control" autocomplete="off"/>
+						</div>
+					</div>
+					<div class="row mb-3 required">
+						<label for="input-secret" class="col-sm-2 col-form-label">{{ entry_secret|e }}</label>
+						<div class="col-sm-10">
+							<input type="password" name="module_mesajecomenzi_secret" value="" id="input-secret" class="form-control" autocomplete="new-password"/>
+							<div class="form-text">{{ secret_hint|e }}</div>
+						</div>
+					</div>
+					<div class="row mb-3 required">
+						<label for="input-base-url" class="col-sm-2 col-form-label">{{ entry_base_url|e }}</label>
+						<div class="col-sm-10">
+							<input type="url" name="module_mesajecomenzi_base_url" value="{{ module_mesajecomenzi_base_url|e }}" id="input-base-url" class="form-control"/>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<label for="input-cod-status" class="col-sm-2 col-form-label">{{ entry_cod_status|e }}</label>
+						<div class="col-sm-10">
+							<select name="module_mesajecomenzi_cod_status_id" id="input-cod-status" class="form-select">
+								{% for order_status in order_statuses %}
+									<option value="{{ order_status.order_status_id|e }}"{% if order_status.order_status_id == module_mesajecomenzi_cod_status_id %} selected{% endif %}>{{ order_status.name|e }}</option>
+								{% endfor %}
+							</select>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<label for="input-confirmed-status" class="col-sm-2 col-form-label">{{ entry_confirmed_status|e }}</label>
+						<div class="col-sm-10">
+							<select name="module_mesajecomenzi_confirmed_status_id" id="input-confirmed-status" class="form-select">
+								{% for order_status in order_statuses %}
+									<option value="{{ order_status.order_status_id|e }}"{% if order_status.order_status_id == module_mesajecomenzi_confirmed_status_id %} selected{% endif %}>{{ order_status.name|e }}</option>
+								{% endfor %}
+							</select>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<label for="input-cancelled-status" class="col-sm-2 col-form-label">{{ entry_cancelled_status|e }}</label>
+						<div class="col-sm-10">
+							<select name="module_mesajecomenzi_cancelled_status_id" id="input-cancelled-status" class="form-select">
+								{% for order_status in order_statuses %}
+									<option value="{{ order_status.order_status_id|e }}"{% if order_status.order_status_id == module_mesajecomenzi_cancelled_status_id %} selected{% endif %}>{{ order_status.name|e }}</option>
+								{% endfor %}
+							</select>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<label class="col-sm-2 col-form-label">{{ entry_shipped_status|e }}</label>
+						<div class="col-sm-10">
+							<div class="form-control p-0" style="height: 150px; overflow: auto;">
+								{% for order_status in order_statuses %}
+									<div class="form-check ms-2">
+										<input type="checkbox" name="module_mesajecomenzi_shipped_status[]" value="{{ order_status.order_status_id|e }}" id="input-shipped-status-{{ order_status.order_status_id|e }}" class="form-check-input"{% if order_status.order_status_id in module_mesajecomenzi_shipped_status %} checked{% endif %}/>
+										<label for="input-shipped-status-{{ order_status.order_status_id|e }}" class="form-check-label">{{ order_status.name|e }}</label>
+									</div>
+								{% endfor %}
+							</div>
+							<div class="form-text">{{ text_shipped_help|e }} {{ text_awb_help|e }}</div>
+							<div class="form-text">{{ text_complete_help|e }}{% if complete_statuses %} ({{ complete_statuses|join(', ')|e }}){% endif %}</div>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<label for="input-carrier" class="col-sm-2 col-form-label">{{ entry_carrier|e }}</label>
+						<div class="col-sm-10">
+							<input type="text" name="module_mesajecomenzi_carrier" value="{{ module_mesajecomenzi_carrier|e }}" id="input-carrier" class="form-control" placeholder="FAN Courier"/>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<label for="input-tracking-url" class="col-sm-2 col-form-label">{{ entry_tracking_url|e }}</label>
+						<div class="col-sm-10">
+							<input type="text" name="module_mesajecomenzi_tracking_url" value="{{ module_mesajecomenzi_tracking_url|e }}" id="input-tracking-url" class="form-control"/>
+							<div class="form-text">{{ text_tracking_help|e }}</div>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<label for="input-cron-url" class="col-sm-2 col-form-label">{{ entry_cron_url|e }}</label>
+						<div class="col-sm-10">
+							{% if cron_url %}
+								<input type="text" value="{{ cron_url|e }}" id="input-cron-url" class="form-control" readonly onclick="this.select();"/>
+								<div class="form-text">{{ text_cron_help|e }}</div>
+								<div class="form-text"><code>{{ cron_example|e }}</code></div>
+							{% else %}
+								<div class="form-text">{{ text_cron_missing|e }}</div>
+							{% endif %}
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+{{ footer }}
