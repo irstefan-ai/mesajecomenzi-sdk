@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.irstefan-ai/mesajecomenzi",
-  "description": "Official MCP server for mesajeComenzi.ro: send Meta WhatsApp Business order & COD templates, check DLR receipts, and track usage.",
+  "description": "WhatsApp Business order, 1-tap COD & AWB tracking MCP server for mesajeComenzi.ro.",
   "version": "1.2.1",
   "repository": {
     "url": "https://github.com/irstefan-ai/mesajecomenzi-sdk",
