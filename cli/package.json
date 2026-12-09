@@ -1,7 +1,7 @@
 {
   "name": "mesajecomenzi",
-  "version": "1.0.1",
-  "description": "CLI pentru mesajeComenzi: notificări WhatsApp pentru comenzile magazinului online",
+  "version": "1.2.1",
+  "description": "CLI pentru mesajeComenzi: notificÄƒri WhatsApp pentru comenzile magazinului online",
   "type": "module",
   "bin": { "mesajecomenzi": "bin/mesajecomenzi.mjs" },
   "files": ["bin", "README.md"],
