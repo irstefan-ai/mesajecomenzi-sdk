@@ -22,6 +22,7 @@ Official open-source developer tools and store modules for **[mesajeComenzi.ro](
 | Directory | Platform / Tool | Description |
 | --- | --- | --- |
 | [`cli/`](./cli) | Node.js CLI (`mesajecomenzi`) | Command-line tool to inspect templates, check DLR message logs, and trigger approved WhatsApp templates |
+| [`skills/mesajecomenzi-whatsapp/`](./skills/mesajecomenzi-whatsapp) | Agent Skill (`SKILL.md`) | Portable AI agent skill for Claude Code, Cursor, Codex, and Agensi.io (`npx skills add irstefan-ai/mesajecomenzi-sdk`) |
 | [`integrations/woocommerce/`](./integrations/woocommerce) | WooCommerce (WordPress) | Single-file PHP plugin with CurieRO / Sameday / FAN AWB extraction and COD status callback |
 | [`integrations/magento/`](./integrations/magento) | Magento 2 / Adobe Commerce | Observer + Cron module (`MesajeComenzi_Notifications`) |
 | [`integrations/prestashop/`](./integrations/prestashop) | PrestaShop 1.7 / 8 | Native PrestaShop order & tracking webhook module |

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "mesajecomenzi": {
+      "url": "https://mesajecomenzi.ro/api/mcp",
+      "headers": {
+        "Authorization": "Bearer wf_live_YOUR_API_KEY"
+      }
+    }
+  }
+}
