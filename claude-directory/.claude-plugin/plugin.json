@@ -1,0 +1,32 @@
+{
+  "name": "mesajecomenzi-whatsapp",
+  "version": "1.3.0",
+  "description": "WhatsApp Business order updates, 1-tap COD confirmation, and AWB/locker tracking alerts via mesajeComenzi.ro MCP or direct Meta Cloud API.",
+  "author": {
+    "name": "mesajeComenzi.ro",
+    "url": "https://mesajecomenzi.ro"
+  },
+  "homepage": "https://mesajecomenzi.ro/docs#mcp",
+  "repository": "https://github.com/irstefan-ai/mesajecomenzi-sdk",
+  "privacyPolicyUrl": "https://mesajecomenzi.ro/confidentialitate",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": ["whatsapp", "ecommerce", "woocommerce", "shopify", "cod", "mcp", "romania"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "mesajeComenzi API Key",
+      "description": "Your mesajeComenzi.ro live API key (wf_live_...) from Setari -> Integrari & API.",
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "mesajecomenzi": {
+      "type": "http",
+      "url": "https://mesajecomenzi.ro/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  }
+}
