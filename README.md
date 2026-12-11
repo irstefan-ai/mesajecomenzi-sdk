@@ -30,7 +30,27 @@ Official open-source developer tools and store modules for **[mesajeComenzi.ro](
 
 ---
 
-## MCP Server (Claude Desktop / Cursor / Antigravity)
+## MCP Server & AI Agent Plugins (Claude / Gemini / OpenAI Codex / Cursor)
+
+### One-Command Installation
+- **Google Gemini CLI (Official Extensions Gallery):**
+  ```bash
+  gemini extensions install https://github.com/irstefan-ai/mesajecomenzi-sdk
+  ```
+- **Anthropic Claude Code:**
+  ```bash
+  /plugin marketplace add irstefan-ai/mesajecomenzi-sdk
+  ```
+- **OpenAI Codex CLI:**
+  ```bash
+  codex plugin marketplace add irstefan-ai/mesajecomenzi-sdk
+  ```
+- **Universal Agent Skills (`skills.sh` / Cursor / Windsurf / Antigravity):**
+  ```bash
+  npx skills add irstefan-ai/mesajecomenzi-sdk
+  ```
+
+### Direct `mcp.json` Configuration
 
 Add to your `mcp.json`:
 

@@ -1,0 +1,23 @@
+{
+  "name": "mesajecomenzi-marketplace",
+  "owner": {
+    "name": "mesajeComenzi.ro"
+  },
+  "metadata": {
+    "description": "Official WhatsApp Business e-commerce notifications, 1-tap COD confirmation & AWB tracking plugin for OpenAI Codex."
+  },
+  "plugins": [
+    {
+      "name": "mesajecomenzi-whatsapp",
+      "source": {
+        "source": "local",
+        "path": "."
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "E-Commerce"
+    }
+  ]
+}

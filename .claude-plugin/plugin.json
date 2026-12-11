@@ -1,0 +1,14 @@
+{
+  "name": "mesajecomenzi-whatsapp",
+  "displayName": "mesajeComenzi — WhatsApp Order Alerts & 1-Tap COD",
+  "version": "1.3.0",
+  "description": "Send Meta WhatsApp Business order updates, 1-tap COD confirmations, and AWB/locker tracking alerts via mesajeComenzi.ro MCP or direct Meta Cloud API.",
+  "author": {
+    "name": "mesajeComenzi.ro",
+    "url": "https://mesajecomenzi.ro"
+  },
+  "homepage": "https://mesajecomenzi.ro/docs#mcp",
+  "repository": "https://github.com/irstefan-ai/mesajecomenzi-sdk",
+  "license": "MIT",
+  "keywords": ["whatsapp", "ecommerce", "woocommerce", "shopify", "cod", "mcp", "romania"]
+}

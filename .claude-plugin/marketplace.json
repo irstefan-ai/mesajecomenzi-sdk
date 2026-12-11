@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "mesajecomenzi-marketplace",
+  "description": "Official WhatsApp Business e-commerce notifications, 1-tap COD confirmation & AWB tracking plugin for Claude Code.",
+  "owner": {
+    "name": "mesajeComenzi.ro",
+    "url": "https://mesajecomenzi.ro"
+  },
+  "plugins": [
+    {
+      "name": "mesajecomenzi-whatsapp",
+      "description": "Send Meta WhatsApp Business order updates, 1-tap COD confirmations, and AWB/locker tracking alerts.",
+      "author": {
+        "name": "mesajeComenzi.ro"
+      },
+      "source": {
+        "source": "url",
+        "url": "https://github.com/irstefan-ai/mesajecomenzi-sdk.git"
+      }
+    }
+  ]
+}
