@@ -1,33 +1,40 @@
-# mesajeComenzi — WhatsApp Business, 1-Tap COD & AI Sales MCP
+# mesajeComenzi — WhatsApp Business, 1-Tap COD & AI Sales
 
-Official Claude plugin for **[mesajeComenzi.ro](https://mesajecomenzi.ro)** — connect online stores (WooCommerce, Shopify, Gomag, Magento 2, PrestaShop, OpenCart, or custom backends) to **Meta WhatsApp Business Cloud API** via **OAuth 2.1 PKCE** (1-click login, revocable anytime in Integrări & API → Chei API) or static API key.
+Official integration for [mesajeComenzi.ro](https://mesajecomenzi.ro), helping online stores (WooCommerce, Shopify, Gomag, Magento 2, PrestaShop, OpenCart, and custom backends) manage Meta WhatsApp Business Cloud API workflows using OAuth 2.1 PKCE sign-in.
 
-## Included Components
-- **Remote MCP Server (`mesajecomenzi` v1.3, OAuth 2.1 PKCE):** `https://mesajecomenzi.ro/api/mcp`
-  - **Public (No Auth):**
-    - `audit_whatsapp_template` — Instant `UTILITY` vs `MARKETING` audit & Meta structural validation
-  - **Messaging & Account:**
-    - `send_whatsapp_template` — Send approved WhatsApp Business templates (`mcp:write`)
-    - `list_templates` — List templates, approval statuses, and categories
-    - `list_message_logs` — Inspect delivery and read receipts (`queued` / `sent` / `delivered` / `read` / `failed`)
-    - `get_message_status` — Check delivery timeline and 1-tap COD customer button reply
-    - `get_usage_stats` — View active plan, monthly message usage, and AI quota
-  - **Mini-Inbox 24h:**
-    - `list_conversations` — List customer conversations, unread counts, and active 24h Meta window
-    - `get_conversation_messages` — Read full chronological message history for a phone number
-    - `reply_conversation` — Send a free-text reply inside an active 24h Meta window (`mcp:write`)
-  - **Appointments, Packages & Broadcasts:**
-    - `list_appointments` — List Google Calendar / manual appointments, reminders & deposits
-    - `list_session_packages` — List client session packages (total, used, remaining sessions)
-    - `list_campaigns` — List WhatsApp broadcast campaigns and delivery metrics
-  - **AI Sales Agent & Dry-Run Simulator:**
-    - `list_sales_leads` — List AI-qualified leads (score, interest, budget, city, CRM export)
-    - `search_product_catalog` — Search synced WooCommerce/Shopify/CSV catalog with live prices & stock
-    - `simulate_whatsapp_ai_reply` — Safe dry-run simulation of the WhatsApp AI Assistant & Sales Agent
-- **Agent Skill (`skills/mesajecomenzi-whatsapp/SKILL.md`):** Complete guide for Meta WhatsApp Business Cloud API `UTILITY` template compliance, HMAC-SHA256 webhook signature verification, and 1-tap COD confirmation flows.
+## Data & Privacy
+
+When you authorize your account via OAuth 2.1 PKCE, requests are sent to mesajeComenzi.ro (and, when sending messages, forwarded to Meta WhatsApp Business Cloud API) using only the parameters you provide, such as recipient phone numbers, template names, order IDs, or catalog search terms. You can choose read-only or write access during sign-in and revoke access anytime from your account dashboard. The public template audit tool runs without authentication and only evaluates the template text you submit.
+
+## Included Tools
+
+- **Public Template Audit (No Sign-In Required):**
+  - `audit_whatsapp_template` — Instant UTILITY vs MARKETING classification audit and Meta structural checks.
+- **Messaging & Account:**
+  - `send_whatsapp_template` — Send an approved WhatsApp Business template (`mcp:write`).
+  - `list_templates` — List approved templates, statuses, and categories.
+  - `list_message_logs` — Inspect delivery and read receipts (`queued`, `sent`, `delivered`, `read`, `failed`).
+  - `get_message_status` — Check delivery timeline and 1-tap COD customer reply.
+  - `get_usage_stats` — View active plan, monthly message quota, and AI reply quota.
+- **24h Customer Inbox:**
+  - `list_conversations` — List customer conversations, unread counts, and active 24h Meta windows.
+  - `get_conversation_messages` — Read chronological message history for a phone number.
+  - `reply_conversation` — Send a free-text reply inside an active 24h Meta window (`mcp:write`).
+- **Appointments, Session Bundles & Broadcasts:**
+  - `list_appointments` — List Google Calendar and manual appointments, reminders, and deposits.
+  - `list_session_packages` — List client session bundles (total, used, remaining sessions).
+  - `list_campaigns` — List WhatsApp broadcast campaigns and delivery metrics.
+- **AI Sales Assistant & Dry-Run Simulator:**
+  - `list_sales_leads` — List AI-qualified leads with score, interest, budget, city, and CRM sync status.
+  - `search_product_catalog` — Search synced WooCommerce, Shopify, or CSV product catalog with live prices and stock.
+  - `simulate_whatsapp_ai_reply` — Safe dry-run simulation of the WhatsApp AI Support and Sales Assistant with zero outbound messages.
+
+## Included Skill
+
+- **mesajecomenzi-whatsapp** — Workflow guidance for Meta WhatsApp Business Cloud API UTILITY template compliance, HMAC-SHA256 webhook verification, and 1-tap COD confirmation flows.
 
 ## Links
-- Documentation: https://mesajecomenzi.ro/docs#mcp
-- OAuth 2.1 Metadata: https://mesajecomenzi.ro/.well-known/oauth-authorization-server
-- Privacy Policy: https://mesajecomenzi.ro/confidentialitate
+
+- [Documentation](https://mesajecomenzi.ro/docs#mcp)
+- [Privacy Policy](https://mesajecomenzi.ro/confidentialitate)
 - License: MIT
