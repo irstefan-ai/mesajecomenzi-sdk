@@ -4,7 +4,7 @@
     "name": "mesajeComenzi.ro"
   },
   "metadata": {
-    "description": "Official WhatsApp Business e-commerce notifications, 1-tap COD confirmation & AWB tracking plugin for OpenAI Codex."
+    "description": "Official WhatsApp Business MCP plugin (15 tools, OAuth 2.1 PKCE) for OpenAI Codex & ChatGPT: Meta template audit, 1-tap COD, 24h inbox, appointments, campaigns & AI sales."
   },
   "plugins": [
     {

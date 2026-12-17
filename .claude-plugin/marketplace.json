@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "mesajecomenzi-marketplace",
-  "description": "Official WhatsApp Business e-commerce notifications, 1-tap COD confirmation & AWB tracking plugin for Claude Code.",
+  "description": "Official WhatsApp Business MCP plugin (15 tools, OAuth 2.1 PKCE) for e-commerce notifications, 1-tap COD, 24h inbox, appointments, broadcast campaigns & AI sales agent.",
   "owner": {
     "name": "mesajeComenzi.ro",
     "url": "https://mesajecomenzi.ro"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "mesajecomenzi-whatsapp",
-      "description": "Send Meta WhatsApp Business order updates, 1-tap COD confirmations, and AWB/locker tracking alerts.",
+      "description": "15 MCP tools (OAuth 2.1 PKCE + zero-auth Meta UTILITY template audit): WhatsApp order & COD alerts, 24h inbox, appointments, packages, campaigns, catalog, AI leads & dry-run simulator.",
       "author": {
         "name": "mesajeComenzi.ro"
       },

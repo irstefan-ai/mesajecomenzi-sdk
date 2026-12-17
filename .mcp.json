@@ -2,10 +2,7 @@
   "mcpServers": {
     "mesajecomenzi": {
       "type": "http",
-      "url": "https://mesajecomenzi.ro/api/mcp",
-      "headers": {
-        "Authorization": "Bearer ${MESAJECOMENZI_API_KEY}"
-      }
+      "url": "https://mesajecomenzi.ro/api/mcp"
     }
   }
 }

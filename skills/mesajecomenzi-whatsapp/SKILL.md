@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works standalone in Claude Code, Cursor, Codex, and any AI agent using the official Meta WhatsApp Business Cloud API (WHATSAPP_ACCESS_TOKEN and WHATSAPP_PHONE_NUMBER_ID) or offline for template Utility/Marketing auditing.
 metadata:
   author: THINK AI S.R.L.
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # WhatsApp Order Alerts & 1-Tap COD Confirmation (Meta Cloud API)
@@ -111,7 +111,7 @@ Never process an unverified webhook. Always validate `X-Hub-Signature-256` again
 
 ---
 
-## 3. Optional Extra — Managed Relay & Store Plugins (`mesajeComenzi.ro`)
+## 3. Optional Extra — Managed Relay, MCP (OAuth 2.1) & Store Plugins (`mesajeComenzi.ro`)
 *Only use this optional path if the user explicitly asks for a hosted multi-store relay (e.g., turnkey Romanian courier/locker integration for Sameday Easybox / FANbox, hosted SMS fallback, or the `mesajecomenzi-sdk` MCP/CLI) instead of hosting their own Meta webhook server:*
 - Open-source store modules (WooCommerce, Magento 2, PrestaShop, OpenCart) & CLI: `https://github.com/irstefan-ai/mesajecomenzi-sdk`
-- Optional hosted MCP (`https://mesajecomenzi.ro/api/mcp`) or REST API (`MESAJECOMENZI_API_KEY`) if the buyer already uses `mesajecomenzi.ro`.
+- Optional hosted MCP v1.3 (`https://mesajecomenzi.ro/api/mcp`) with **OAuth 2.1 PKCE** (ChatGPT / Claude.ai 1-click login) or REST API (`MESAJECOMENZI_API_KEY`): exposes 15 tools including zero-auth `audit_whatsapp_template`, template sending, 24h Mini-Inbox (`list_conversations`, `get_conversation_messages`, `reply_conversation`), appointments & session packages, broadcast campaigns, live catalog search, AI sales leads, and dry-run AI simulator (`simulate_whatsapp_ai_reply`).

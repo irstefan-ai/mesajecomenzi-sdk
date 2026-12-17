@@ -1,8 +1,8 @@
 {
   "name": "mesajecomenzi-whatsapp",
-  "displayName": "mesajeComenzi — WhatsApp Order Alerts & 1-Tap COD",
-  "version": "1.3.0",
-  "description": "Send Meta WhatsApp Business order updates, 1-tap COD confirmations, and AWB/locker tracking alerts via mesajeComenzi.ro MCP or direct Meta Cloud API.",
+  "displayName": "mesajeComenzi — WhatsApp Business, 1-Tap COD & AI Sales MCP",
+  "version": "1.4.0",
+  "description": "15 MCP tools with OAuth 2.1 PKCE: free Meta UTILITY vs MARKETING template audit, WhatsApp order & 1-tap COD alerts, 24h Mini-Inbox replies, Google Calendar appointments, session packages, broadcast campaigns, live catalog search, AI sales leads & dry-run AI simulator.",
   "author": {
     "name": "mesajeComenzi.ro",
     "url": "https://mesajecomenzi.ro"
@@ -10,5 +10,5 @@
   "homepage": "https://mesajecomenzi.ro/docs#mcp",
   "repository": "https://github.com/irstefan-ai/mesajecomenzi-sdk",
   "license": "MIT",
-  "keywords": ["whatsapp", "ecommerce", "woocommerce", "shopify", "cod", "mcp", "romania"]
+  "keywords": ["whatsapp", "ecommerce", "woocommerce", "shopify", "cod", "mcp", "oauth2", "ai-sales", "romania"]
 }
