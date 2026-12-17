@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works standalone in Claude Code, Cursor, Codex, and any AI agent using the official Meta WhatsApp Business Cloud API (WHATSAPP_ACCESS_TOKEN and WHATSAPP_PHONE_NUMBER_ID) or offline for template Utility/Marketing auditing.
 metadata:
   author: THINK AI S.R.L.
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # WhatsApp Order Alerts & 1-Tap COD Confirmation (Meta Cloud API)
@@ -32,7 +32,7 @@ Meta bills `MARKETING` templates significantly higher than `UTILITY` order updat
 3. **Interactive 1-Tap COD Quick-Reply Buttons**: Attach two `QUICK_REPLY` buttons (`Confirm Order` / `Cancel Order`) carrying deterministic button payloads (`COD_CONFIRM:<order_id>` and `COD_CANCEL:<order_id>`). See `references/meta-cloud-api-reference.md` for ready-to-submit Meta template JSON definitions.
 
 ### Step B — Send Approved Templates Directly via `graph.facebook.com`
-Use standard `fetch` (Node.js 18+, Cloudflare Workers, Deno, Bun, Next.js) against `https://graph.facebook.com/v22.0/${WHATSAPP_PHONE_NUMBER_ID}/messages`:
+Use standard `fetch` (Node.js 18+, Cloudflare Workers, Deno, Bun, Next.js) against `https://graph.facebook.com/v22.0/<WHATSAPP_PHONE_NUMBER_ID>/messages`:
 
 ```javascript
 export async function sendMetaWhatsAppOrderTemplate({
@@ -67,10 +67,10 @@ export async function sendMetaWhatsAppOrderTemplate({
     });
   });
 
-  const res = await fetch(`https://graph.facebook.com/v22.0/${phoneId}/messages`, {
+  const res = await fetch("https://graph.facebook.com/v22.0/" + phoneId + "/messages", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${token}`,
+      Authorization: "Bearer " + token,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
@@ -91,7 +91,7 @@ export async function sendMetaWhatsAppOrderTemplate({
     const code = data?.error?.code;
     // Meta 131026 = recipient number is not registered on WhatsApp -> trigger SMS fallback if configured
     throw Object.assign(
-      new Error(`Meta Cloud API error (${code || res.status}): ${data?.error?.message || res.statusText}`),
+      new Error("Meta Cloud API error (" + (code || res.status) + "): " + (data?.error?.message || res.statusText)),
       { metaCode: code, details: data?.error }
     );
   }

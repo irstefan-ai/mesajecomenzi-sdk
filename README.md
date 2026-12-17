@@ -1,6 +1,6 @@
-# mesajeComenzi.ro — Official CLI, MCP Server (OAuth 2.1) & E-Commerce Integrations
+# mesajeComenzi.ro — Official MCP Server (OAuth 2.1) & E-Commerce Integrations
 
-Official open-source developer tools, AI agent plugins (ChatGPT, Claude, OpenAI Codex, Gemini CLI, Cursor, Antigravity), and store modules for **[mesajeComenzi.ro](https://mesajecomenzi.ro)** — automated Meta WhatsApp Business Cloud API notifications for online stores (**WooCommerce**, **Shopify**, **Gomag**, **Magento 2**, **PrestaShop**, **OpenCart**, and **REST API**).
+Official open-source developer resources, AI assistant integrations (ChatGPT, Claude, OpenAI Codex, Gemini, Cursor, Antigravity), and e-commerce store modules for **[mesajeComenzi.ro](https://mesajecomenzi.ro)** — automated Meta WhatsApp Business Cloud API notifications for online stores (**WooCommerce**, **Shopify**, **Gomag**, **Magento 2**, **PrestaShop**, **OpenCart**, and **REST API**).
 
 - **1-Tap COD Confirmation & Scut Ramburs** (COD risk score, Blacklist/Whitelist, +2h auto-reminder, +24h expiry, COD-to-Prepaid card link & WhatsApp address correction)
 - **Automated AWB & Locker Notifications** (`awb_generated` + `locker_arrived` for Sameday Easybox, FAN Courier / FANbox, Cargus, DPD, GLS)
@@ -13,9 +13,9 @@ Official open-source developer tools, AI agent plugins (ChatGPT, Claude, OpenAI 
 - Website: https://mesajecomenzi.ro
 - REST API, SDKs & MCP Documentation: https://mesajecomenzi.ro/docs#mcp
 - OpenAPI 3.1 Specification: https://mesajecomenzi.ro/openapi.json
-- Official Remote MCP Server (Streamable HTTP + OAuth 2.1 PKCE): `https://mesajecomenzi.ro/api/mcp`
-- OAuth 2.1 Protected Resource Metadata (RFC 9728): `https://mesajecomenzi.ro/.well-known/oauth-protected-resource`
-- OAuth 2.1 Authorization Server Metadata (RFC 8414): `https://mesajecomenzi.ro/.well-known/oauth-authorization-server`
+- Official Remote MCP Server (Streamable HTTP + OAuth 2.1 PKCE): https://mesajecomenzi.ro/api/mcp
+- OAuth 2.1 Protected Resource Metadata (RFC 9728): https://mesajecomenzi.ro/.well-known/oauth-protected-resource
+- OAuth 2.1 Authorization Server Metadata (RFC 8414): https://mesajecomenzi.ro/.well-known/oauth-authorization-server
 - Free WhatsApp Template Classifier (Utility vs. Marketing): https://mesajecomenzi.ro/verificator-sabloane-whatsapp
 
 ---
@@ -24,61 +24,22 @@ Official open-source developer tools, AI agent plugins (ChatGPT, Claude, OpenAI 
 
 | Directory | Platform / Tool | Description |
 | --- | --- | --- |
-| [`cli/`](./cli) | Node.js CLI (`mesajecomenzi`) | Command-line tool to inspect templates, check DLR message logs, and trigger approved WhatsApp templates |
-| [`skills/mesajecomenzi-whatsapp/`](./skills/mesajecomenzi-whatsapp) | Agent Skill (`SKILL.md`) | Portable AI agent skill for ChatGPT, Claude Code, Cursor, Codex, and Agensi.io (`npx skills add irstefan-ai/mesajecomenzi-sdk`) |
-| [`claude-directory/`](./claude-directory) | Claude Directory Bundle | Official Anthropic Claude Desktop / Claude.ai plugin bundle with OAuth 2.1 PKCE auto-discovery |
-| [`integrations/woocommerce/`](./integrations/woocommerce) | WooCommerce (WordPress) | Single-file PHP plugin with CurieRO / Sameday / FAN AWB extraction and COD status callback |
+| [`cli/`](./cli) | Node.js CLI (`mesajecomenzi`) | Command-line utility to inspect templates, check DLR message logs, and trigger approved WhatsApp templates |
+| [`skills/mesajecomenzi-whatsapp/`](./skills/mesajecomenzi-whatsapp) | Agent Skill (`SKILL.md`) | Portable AI agent workflow for Meta WhatsApp Business Cloud API and mesajeComenzi.ro |
+| [`claude-directory/`](./claude-directory) | Claude Directory Bundle | Official Anthropic Claude Desktop / Claude.ai bundle with OAuth 2.1 PKCE auto-discovery |
+| [`integrations/woocommerce/`](./integrations/woocommerce) | WooCommerce (WordPress) | Single-file PHP module with CurieRO / Sameday / FAN AWB extraction and COD status callback |
 | [`integrations/magento/`](./integrations/magento) | Magento 2 / Adobe Commerce | Observer + Cron module (`MesajeComenzi_Notifications`) |
 | [`integrations/prestashop/`](./integrations/prestashop) | PrestaShop 1.7 / 8 | Native PrestaShop order & tracking webhook module |
 | [`integrations/opencart/`](./integrations/opencart) | OpenCart 3 / 4 | OCMOD / Extension module for order & shipping notifications |
 
 ---
 
-## MCP Server v1.3 & AI Agent Plugins (ChatGPT / Claude / Codex / Gemini / Cursor / Antigravity)
+## Remote MCP Server v1.3 (OAuth 2.1 PKCE)
 
-### 1-Click OAuth 2.1 Connection (ChatGPT & Claude.ai Web Connectors)
-Add Remote MCP URL **`https://mesajecomenzi.ro/api/mcp`** with **OAuth** authentication:
-- **ChatGPT:** `Settings → Connectors → Developer Mode → Create` → URL `https://mesajecomenzi.ro/api/mcp` → OAuth auto-discovers `/.well-known/oauth-protected-resource` + PKCE `S256` and opens `https://mesajecomenzi.ro/oauth/authorize` for 1-click consent.
-- **Claude.ai:** `Settings → Connectors → Add custom connector` → URL `https://mesajecomenzi.ro/api/mcp` → OAuth 2.1 1-click login.
-- You can choose `mcp:read` only or `mcp:read mcp:write`, and revoke any OAuth grant anytime in **Integrări & API → Chei API**.
-- **Zero-Auth Public Tool:** `audit_whatsapp_template` works even without authentication (`No Auth`).
+Connect AI assistants to the remote MCP endpoint **`https://mesajecomenzi.ro/api/mcp`** using **OAuth 2.1 PKCE** (auto-discovered via RFC 9728 / RFC 8414 / RFC 7591) or a bearer API key from your mesajeComenzi.ro dashboard. See [mesajecomenzi.ro/docs#mcp](https://mesajecomenzi.ro/docs#mcp) for client-specific setup examples.
 
-### One-Command CLI Installation
-- **Anthropic Claude Code:**
-  ```bash
-  claude mcp add --transport http mesajecomenzi https://mesajecomenzi.ro/api/mcp
-  # or install plugin marketplace:
-  /plugin marketplace add irstefan-ai/mesajecomenzi-sdk
-  ```
-- **OpenAI Codex CLI:**
-  ```bash
-  codex mcp add mesajecomenzi --url https://mesajecomenzi.ro/api/mcp
-  # or install plugin marketplace:
-  codex plugin marketplace add irstefan-ai/mesajecomenzi-sdk
-  ```
-- **Google Gemini CLI (Official Extensions Gallery):**
-  ```bash
-  gemini extensions install https://github.com/irstefan-ai/mesajecomenzi-sdk
-  ```
-- **Universal Agent Skills (`skills.sh` / Cursor / Windsurf / Antigravity):**
-  ```bash
-  npx skills add irstefan-ai/mesajecomenzi-sdk
-  ```
-
-### Direct `mcp.json` Configuration (Static API Key — Headless / CI / Cursor / Antigravity)
-
-```json
-{
-  "mcpServers": {
-    "mesajecomenzi": {
-      "url": "https://mesajecomenzi.ro/api/mcp",
-      "headers": {
-        "Authorization": "Bearer wf_live_YOUR_API_KEY"
-      }
-    }
-  }
-}
-```
+- **1-Click OAuth 2.1 Consent:** Approve access at `https://mesajecomenzi.ro/oauth/authorize`, pick your organization and scopes (`mcp:read` and optional `mcp:write`), and revoke any connection anytime in **Integrări & API → Chei API**.
+- **Zero-Auth Public Tool:** `audit_whatsapp_template` works without authentication.
 
 ### Available MCP Tools (15 Tools)
 
@@ -108,7 +69,7 @@ Add Remote MCP URL **`https://mesajecomenzi.ro/api/mcp`** with **OAuth** authent
 const response = await fetch("https://mesajecomenzi.ro/api/v1/messages/send", {
   method: "POST",
   headers: {
-    Authorization: `Bearer ${process.env.MESAJECOMENZI_API_KEY}`,
+    Authorization: "Bearer " + process.env.MESAJECOMENZI_API_KEY,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({

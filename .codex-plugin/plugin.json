@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mesajecomenzi-whatsapp",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Official mesajeComenzi.ro MCP (15 tools, OAuth 2.1 PKCE): free Meta UTILITY template audit, WhatsApp order & 1-tap COD alerts, 24h inbox, appointments, packages, broadcast campaigns, catalog, AI leads & dry-run simulator.",
   "author": {
     "name": "mesajeComenzi.ro",

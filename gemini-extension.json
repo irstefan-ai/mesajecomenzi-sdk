@@ -1,6 +1,6 @@
 {
   "name": "mesajecomenzi-whatsapp",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "15 WhatsApp Business MCP tools (OAuth 2.1 PKCE): free Meta UTILITY template audit, 1-tap COD & AWB alerts, 24h inbox, appointments, packages, campaigns, catalog, AI sales leads & dry-run AI simulator.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
